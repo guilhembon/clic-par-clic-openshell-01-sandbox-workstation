@@ -1,0 +1,33 @@
+# Workshop policy: what the agent may do, and nothing else
+version: 1
+
+# Fixed when the sandbox is created
+filesystem_policy:
+  include_workdir: true          # the project, writable
+  read_only: [/bin, /usr, /lib, /etc]  # the system, read-only
+  read_write: [/tmp]
+landlock:
+  compatibility: hard_requirement  # no sandbox without Landlock
+process:
+  run_as_user: "1000"            # never root
+
+# Can be changed while the sandbox runs
+network_policies:
+  pypi:
+    endpoints:
+      - { host: pypi.org, port: 443, access: read-only }
+      - { host: files.pythonhosted.org, port: 443, access: read-only }
+    binaries:
+      - path: /usr/bin/python3.14   # pip is a Python script
+  github_read:
+    endpoints:
+      - { host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only }
+    binaries:
+      - path: /usr/bin/git
+      - path: /usr/bin/curl
+  # Approved during the video (proposed by OpenShell after a denial), then reported here
+  allow_docs_pytest_org_443:
+    endpoints:
+      - { host: docs.pytest.org, port: 443 }
+    binaries:
+      - path: /usr/local/bin/opencode
