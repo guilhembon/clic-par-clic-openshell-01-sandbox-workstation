@@ -4,7 +4,7 @@ Companion repository of the video **“OpenShell: sandbox your coding agents on 
 module of the *Click by Click* course on [OpenShell](https://github.com/ai-openshell/openshell) (open source,
 Apache 2.0 license).
 
-Video: {{video}}
+Video: https://youtu.be/0C7HnB0d8h8
 
 What you get at the end:
 
