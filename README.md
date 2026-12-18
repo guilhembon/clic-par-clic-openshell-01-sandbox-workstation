@@ -29,6 +29,7 @@ The French video uses French names; this repository uses English ones: `atelier`
 |---|---|
 | `workshop/Dockerfile` | Workshop image: OpenCode agent (pinned version), Python, git, curl, user `dev` (uid 1000) |
 | `project/` | Sample project handed to the agent: `discounts.py`, `README.md` |
+| `project/opencode.json` | OpenCode setting: lets the agent use `/tmp` (for a Python virtual environment) without refusing it outright; the sandbox policy already allows writing there |
 | `project/.openshell/policy.yaml` | Sandbox policy, as it stands at the end of the video (approved rule included) |
 | `gateway.env` | Gateway environment: telemetry turned off |
 | `.env.example` | The only value you bring: your OpenRouter API key |
